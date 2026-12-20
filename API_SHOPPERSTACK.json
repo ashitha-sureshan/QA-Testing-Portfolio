@@ -1,0 +1,338 @@
+{
+  "info": {
+    "_postman_id": "ad005381-8a7b-4ee3-a304-9ac629b003c5",
+    "name": "API_SHOPPERSTACK",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57842022",
+    "_collection_link": "https://go.postman.co/collection/57842022-ad005381-8a7b-4ee3-a304-9ac629b003c5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "UserReg",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"city\": \"{{CITY}}\",\r\n  \"country\": \"{{COUNTRY}}\",\r\n  \"email\": \"{{EMAIL}}\",\r\n  \"firstName\": \"{{NAME}}\",\r\n  \"gender\": \"{{GENDER}}\",\r\n  \"lastName\": \"{{LASTNAME}}\",\r\n  \"password\": \"{{PASSWORD}}\",\r\n  \"phone\": {{PHONE}},\r\n  \"state\": \"{{STATE}}\",\r\n  \"zoneId\": \"{{ZONEID}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE URL}}{{ADDRESS1}}",
+          "host": [
+            "{{BASE URL}}{{ADDRESS1}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UserLogin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "packages": {},
+            "requests": {},
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0kiq}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"{{EMAIL}}\",\r\n  \"password\": \"{{PASSWORD}}\",\r\n  \"role\": \"{{ROLE}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE URL}}{{ADDRESS2}}{{ADDRESS3}}",
+          "host": [
+            "{{BASE URL}}{{ADDRESS2}}{{ADDRESS3}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ShopperId",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "packages": {},
+            "requests": {},
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0kiq}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE URL}}{{ADDRESS1}}{{ADDRESS4}}",
+          "host": [
+            "{{BASE URL}}{{ADDRESS1}}{{ADDRESS4}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdateShopper",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "packages": {},
+            "requests": {},
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0kiq}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"city\": \"{{CITY}}\",\r\n  \"country\": \"{{COUNTRY}}\",\r\n  \"email\": \"{{EMAIL}}\",\r\n  \"firstName\": \"{{NAME}}\",\r\n  \"gender\": \"{{GENDER}}\",\r\n  \"lastName\": \"{{LASTNAME}}\",\r\n  \"password\": \"{{PASSWORD}}\",\r\n  \"phone\": {{PHONE}},\r\n  \"state\": \"{{STATE}}\",\r\n  \"zoneId\": \"{{ZONEID}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE URL}}{{ADDRESS1}}{{ADDRESS4}}",
+          "host": [
+            "{{BASE URL}}{{ADDRESS1}}{{ADDRESS4}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AddAddress",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});"
+            ],
+            "packages": {},
+            "requests": {},
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0kiq}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"addressId\": 0,\r\n  \"buildingInfo\": \"{{BLD}}\",\r\n  \"city\": \"{{CITY}}\",\r\n  \"country\": \"{{COUNTRY}}\",\r\n  \"landmark\": \"{{LANDMARK}}\",\r\n  \"name\": \"{{NAME}}\",\r\n  \"phone\": \"{{PHONE}}\",\r\n  \"pincode\": \"{{PINCODE}}\",\r\n  \"state\": \"{{STATE}}\",\r\n  \"streetInfo\": \"{{STREET}}\",\r\n  \"type\": \"{{TYPE}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE URL}}{{ADDRESS1}}{{ADDRESS4}}{{ADDRESS5}}",
+          "host": [
+            "{{BASE URL}}{{ADDRESS1}}{{ADDRESS4}}{{ADDRESS5}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdateAddress",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0kiq}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"addressId\": 0,\r\n  \"buildingInfo\": \"{{BLD}}\",\r\n  \"city\": \"{{CITY}}\",\r\n  \"country\": \"{{COUNTRY}}\",\r\n  \"landmark\": \"{{LANDMARK}}\",\r\n  \"name\": \"{{NAME}}\",\r\n  \"phone\": \"{{PHONE}}\",\r\n  \"pincode\": \"{{PINCODE}}\",\r\n  \"state\": \"{{STATE}}\",\r\n  \"streetInfo\": \"{{STREET}}\",\r\n  \"type\": \"{{TYPE}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BASE URL}}{{ADDRESS1}}{{ADDRESS4}}{{ADDRESS5}}{{ADRESSID}}",
+          "host": [
+            "{{BASE URL}}{{ADDRESS1}}{{ADDRESS4}}{{ADDRESS5}}{{ADRESSID}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DeleteAddress",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 204\", function () {\r",
+              "    pm.response.to.have.status(204);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0o8t}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{BASE URL}}{{ADDRESS1}}{{ADDRESS4}}{{ADDRESS5}}{{ADRESSID}}",
+          "host": [
+            "{{BASE URL}}{{ADDRESS1}}{{ADDRESS4}}{{ADDRESS5}}{{ADRESSID}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0oyw",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0m8f",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0kiq",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0o8t",
+      "secret": true
+    }
+  ]
+}
